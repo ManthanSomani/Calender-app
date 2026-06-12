@@ -7,6 +7,7 @@ import 'react-big-calendar/lib/css/react-big-calendar.css'
 
 const localizer = momentLocalizer(moment)
 const GOOGLE_CLIENT_ID = "742040577170-jer76r8joofljjk6e96b6vtv080hd39r.apps.googleusercontent.com"
+const BACKEND_URL = "https://calender-backend-3r48.onrender.com"
 
 function Main() {
   const [events, setEvents] = useState([])
@@ -26,7 +27,7 @@ function Main() {
 
   const fetchEvents = async () => {
     try {
-      const response = await axios.get(`http://127.0.0.1:8000/events/?email=${user.email}`)
+      const response = await axios.get(`${BACKEND_URL}/events/?email=${user.email}`)
       const formattedEvents = response.data.map(event => ({
         id: event.id,
         title: event.title + (event.team_id ? ` (Team ${event.team_id})` : ''),
@@ -43,7 +44,7 @@ function Main() {
   const handleEventSubmit = async (e) => {
     e.preventDefault()
     try {
-      await axios.post('http://127.0.0.1:8000/events/', {
+      await axios.post(`${BACKEND_URL}/events/`, {
         title: formData.title,
         start_time: formData.start_time, 
         email: formData.email,
@@ -74,7 +75,7 @@ function Main() {
   const handleTeamSubmit = async (e) => {
     e.preventDefault()
     try {
-      const res = await axios.post('http://127.0.0.1:8000/teams/', {
+      const res = await axios.post(`${BACKEND_URL}/teams/`, {
         name: teamName,
         created_by: user.email
       })
@@ -88,7 +89,7 @@ function Main() {
   const handleMemberSubmit = async (e) => {
     e.preventDefault()
     try {
-      await axios.post(`http://127.0.0.1:8000/teams/${memberData.team_id}/members/`, {
+      await axios.post(`${BACKEND_URL}/teams/${memberData.team_id}/members/`, {
         email: memberData.email,
         role: memberData.role,
         requester_email: user.email
